@@ -126,6 +126,8 @@ public class S9_RockDragDrop : MonoBehaviour
 
     public bool RecibirHachazo(Vector3 pos)
     {
+        if (!gameObject.activeInHierarchy) return false;   // ya se rompio en este mismo frame: no se rompe dos veces
+
         if (replacementPrefab != null)
         {
             // la version rota conserva SU rotacion y escala (ajustadas en la escena para verse igual a la caja):
@@ -158,7 +160,11 @@ public class S9_RockDragDrop : MonoBehaviour
             }
         }
 
-        // destruye el model anterior
+        // destruye el model anterior. Destroy es diferido (hasta el final del frame) y su collider seguiria
+        // bloqueando casillas: se apaga ya, y el grid se recalcula sin el (las piezas rotas estan en Default: no bloquean)
+        gameObject.SetActive(false);
+        Physics.SyncTransforms();
+        S9_Grid.Instancia.calculaGrid();
         Destroy(gameObject);
 
         return true;
