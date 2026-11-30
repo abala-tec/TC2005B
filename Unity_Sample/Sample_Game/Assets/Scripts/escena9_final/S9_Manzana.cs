@@ -8,14 +8,13 @@ using UnityEngine;
 public class S9_Manzana : MonoBehaviour
 {
     public Transform[] manzanas = new Transform[2];
-    public GameObject moldePared;               // se clonan para generar el escenario
+    public GameObject moldePared;               // se clonan para generar el escenario (moldePared: un tramo de muro, ej. wall_piojosa)
     public GameObject moldePiedra;
     public GameObject moldeEnemigo;
     public Transform jugador;
     public int numParedes = 8;
-    public Vector2 largoPared = new Vector2(2f, 5f);    // largo minimo y maximo de cada pared (al azar)
+    [Range(1, 3)] public int maxPiezasPared = 3;   // una pared = 1 a N tramos del molde puestos en fila (nunca se escala)
     public float separacionParedes = 2f;        // hueco minimo entre paredes: Velma (1.2 + 2*margenJugador) siempre pasa
-    public float altoPared = 3f;                // mas alta que los ojos del enemigo (y=2): tapa su cono de vision
     public int numPiedras = 3;
     public int numEnemigos = 3;
     public float tamano = 25f;                  // largo de una manzana (igual al Plane y al Grid)
@@ -32,9 +31,21 @@ public class S9_Manzana : MonoBehaviour
     private Vector3 mitadPiedra;                // medio tamano de la piedra (para CheckBox)
     private Vector3 centroPiedra;               // centro de su malla respecto a su pivote (el gltf tiene el pivote abajo)
     private Vector3 centroCollider;             // centro de su collider respecto a su pivote (lo que ve el grid)
+    private Vector3 tamPieza;                   // tamano de un tramo de pared tal como esta en la escena (x = largo, y = alto, z = grosor)
+    private Vector3 centroPieza;                // centro de su malla respecto a su pivote, en sus ejes locales
+    private float pisoPieza;                    // cuanto queda abajo del pivote su parte mas baja (para apoyarlo en y = 0)
+    private int capaPared;                      // capa "Paredes": la que ve el grid (S9_Grid.capaParedes)
 
     void Start()
     {
+        // un tramo de pared: se mide con la escala que le pusieron en la escena (el alto tapa los ojos del enemigo, y = 2)
+        Bounds bp = Medidas(moldePared);
+        Transform tp = moldePared.transform;
+        tamPieza = bp.size;
+        centroPieza = Quaternion.Inverse(tp.rotation) * (bp.center - tp.position);
+        pisoPieza = bp.min.y - tp.position.y;
+        capaPared = LayerMask.NameToLayer("Paredes");
+
         // la piedra/caja conserva el tamano que tiene en la escena; solo se apoya en el piso (y = 0)
         Bounds b = Medidas(moldePiedra);        // antes de apagarla: apagada mide 0
         Vector3 pp = moldePiedra.transform.position;
@@ -93,15 +104,15 @@ public class S9_Manzana : MonoBehaviour
             paredes.Clear();
             for (int i = 0; i < numParedes; i++)
             {
-                float largo = Mathf.Round(Random.Range(largoPared.x, largoPared.y));   // entero: los bordes caen en lineas del grid
-                Vector3 mitad = new Vector3(largo, altoPared, moldePared.transform.lossyScale.z) / 2f;
+                int piezas = Random.Range(1, maxPiezasPared + 1);   // largo = 1, 2 o 3 tramos
+                float largo = piezas * tamPieza.x;
+                Vector3 mitad = new Vector3(largo, tamPieza.y, tamPieza.z) / 2f;
                 // como lapidas en un cementerio: separada de las demas; si no cabe en 30 intentos, se omite
                 for (int intentoW = 0; intentoW < 30; intentoW++)
                 {
                     Vector3 p = PosPared(m, largo, out Quaternion rot);
                     if (Physics.CheckBox(p, mitad + Vector3.one * separacionParedes, rot, grid.capaParedes)) continue;
-                    Transform pared = Crear(moldePared, p, rot, contenido).transform;
-                    pared.localScale = mitad * 2f;
+                    Transform pared = CrearPared(piezas, new Vector3(p.x, m.position.y, p.z), rot, contenido);
                     paredes.Add(pared);
                     Physics.SyncTransforms();   // la siguiente pared debe ver esta
                     break;
@@ -168,17 +179,50 @@ public class S9_Manzana : MonoBehaviour
     }
 
     // posicion al azar para una pared (rotada 0 o 90 grados) sin salirse de la manzana ni tapar entrada/salida
+    // regresa el centro de la caja de la pared (a media altura), que es lo que revisa CheckBox
     Vector3 PosPared(Transform m, float largo, out Quaternion rot)
     {
         bool girada = Random.value < 0.5f;
         rot = Quaternion.Euler(0f, girada ? 90f : 0f, 0f);
-        float grosor = moldePared.transform.lossyScale.z;
+        float grosor = tamPieza.z;
         float medioX = (girada ? grosor : largo) / 2f;
         float medioZ = (girada ? largo : grosor) / 2f;
-        // centro en multiplos de 0.5 (la celda) + largo y grosor enteros = bordes alineados al grid del BFS
+        // a lo largo: centro en multiplos de 0.5 (la celda del grid)
         float x = Mathf.Round(Random.Range(3f + medioX, tamano - 3f - medioX) * 2f) / 2f;
         float z = Mathf.Round(Random.Range(1f + medioZ, tamano - 1f - medioZ) * 2f) / 2f;
-        return m.position + new Vector3(x, altoPared / 2f, z);   // apoyada en el piso (y = 0)
+        Vector3 p = m.position + new Vector3(x, tamPieza.y / 2f, z);   // apoyada en el piso (y = 0)
+        // a lo ancho: justo en el centro de una casilla, no en la linea entre dos. Como el grosor de la pared
+        // es menor que una casilla, asi bloquea una sola casilla de ancho (y no dos)
+        Vector3 c = S9_Grid.Instancia.CentroDeCelda(p);
+        if (girada) p.x = c.x; else p.z = c.z;
+        return p;
+    }
+
+    // una pared = 'piezas' copias del molde en fila sobre su eje X local, sin escalar, dentro de un vacio "pared"
+    // el vacio queda en el piso, al centro de la fila: es lo que se anima al salir del suelo
+    Transform CrearPared(int piezas, Vector3 pos, Quaternion rot, Transform padre)
+    {
+        Transform pared = new GameObject("pared").transform;
+        pared.SetParent(padre, false);
+        pared.SetPositionAndRotation(pos, rot);
+        pared.gameObject.layer = capaPared;
+
+        Quaternion rotMolde = moldePared.transform.rotation;
+        for (int i = 0; i < piezas; i++)
+        {
+            // de vez en cuando el tramo va al reves (girado 180): el mismo modelo no se ve tan repetido
+            Quaternion q = (Random.value < 0.5f ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity) * rotMolde;
+            Vector3 centro = new Vector3((i - (piezas - 1) / 2f) * tamPieza.x, 0f, 0f);   // centro de este tramo en la fila
+            Vector3 c = q * centroPieza;
+            Transform t = Instantiate(moldePared, pared).transform;
+            t.localRotation = q;
+            t.localPosition = new Vector3(centro.x - c.x, -pisoPieza, centro.z - c.z);  // su parte mas baja justo en y = 0
+            t.localScale = moldePared.transform.localScale;
+            t.gameObject.SetActive(true);
+            // la capa "Paredes" en todos los hijos: el grid (CheckBox) y la piedra que cae solo ven esa capa
+            foreach (Transform h in t.GetComponentsInChildren<Transform>(true)) h.gameObject.layer = capaPared;
+        }
+        return pared;
     }
 
     // caja que envuelve todas las mallas del objeto (un modelo gltf puede tener varias, ej. Coffin2: madera + cruz)
@@ -221,7 +265,7 @@ public class S9_Manzana : MonoBehaviour
         abriendo = true;
         Vector3 pos = entrada.position;
         Renderer r = entrada.GetComponentInChildren<Renderer>();
-        float alto = r != null ? r.bounds.size.y : altoPared;
+        float alto = r != null ? r.bounds.size.y : tamPieza.y;
         yield return SalirDelSuelo(new List<Transform> { entrada }, temblor, alto, true);
         entrada.gameObject.SetActive(false);
         entrada.position = pos;                 // lista para cerrarse detras del jugador
@@ -241,7 +285,7 @@ public class S9_Manzana : MonoBehaviour
     // hundir = true hace lo contrario: de su posicion actual baja 'alto' hasta quedar bajo el piso
     IEnumerator SalirDelSuelo(List<Transform> objs, float temblor, float alto = -1f, bool hundir = false)
     {
-        if (alto < 0f) alto = altoPared;
+        if (alto < 0f) alto = tamPieza.y;
         Vector3[] fin = new Vector3[objs.Count];
         for (int i = 0; i < objs.Count; i++) fin[i] = objs[i].position;
 

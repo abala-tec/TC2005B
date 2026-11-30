@@ -60,6 +60,15 @@ public class S9_Grid : MonoBehaviour
         return p;
     }
 
+    // centro (en X,Z) de la casilla donde cae p; con Origen(): sirve aunque el plano acabe de cambiar
+    public Vector3 CentroDeCelda(Vector3 p)
+    {
+        Vector3 o = Origen();
+        p.x = o.x + (Mathf.Floor((p.x - o.x) / celda) + 0.5f) * celda;
+        p.z = o.z + (Mathf.Floor((p.z - o.z) / celda) + 0.5f) * celda;
+        return p;
+    }
+
     // esquinas (min y max en X,Z) de las casillas que bloquea este collider, con la MISMA prueba que calculaGrid
     // (CheckBox por casilla engordada por 'margen'), solo que a la altura del collider: sirve aunque este en el aire
     public void RectBloqueado(Collider col, out Vector3 min, out Vector3 max)
