@@ -6613,6 +6613,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8926128784623971437, guid: d05413a511f632f76a103ee30c8c871b, type: 3}
   m_PrefabInstance: {fileID: 1877658241}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1900000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900000002}
+  - component: {fileID: 1900000003}
+  m_Layer: 0
+  m_Name: Niebla
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5e0f463e7eb473e8f9192ef0847373a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S9_Niebla
+  material: {fileID: 2100000, guid: 1f74b7645bb9b78063436397b90ff174, type: 2}
+  planos:
+  - {fileID: 1607324977}
+  - {fileID: 1782028715}
+  color: {r: 0.75, g: 0.8, b: 0.85, a: 1}
+  velocidad: 5
+  densidad: 1
+  escala: 0.16
+  altura: 3
+  suavizado: 0.2
+  capas: 2
 --- !u!1 &1917699329 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7215407741350338120, guid: c73ab4c5cb9f55d45be3cefb04cb7c77, type: 3}
@@ -7869,3 +7924,4 @@ SceneRoots:
   - {fileID: 796202882}
   - {fileID: 704240163}
   - {fileID: 1729516299}
+  - {fileID: 1900000002}
