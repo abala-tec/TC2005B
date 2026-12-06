@@ -23,12 +23,13 @@ public class S9_EnemigoCilindro : MonoBehaviour
     private S9_EnemyStateMachine esm;           // la estate machine que cambia los estados del enemigo (perseguir, patrullar, muerto)
 
     [Header("Sprite segun direccion")]
-    public Animator animator;                    // animator del sprite (ZombieWalk / ZombieWalkNorth)
-    public Vector3 norte = Vector3.forward;      // direccion "norte" del mapa (+Z)
-    public float norte_angulo = 45f;             // si la mirada esta a menos de estos grados del norte, usa el sprite de espaldas
-    public string estado_caminar = "ZombieWalk";        // estado del animator caminando de frente/lado
-    public string estado_norte = "ZombieWalkNorth";     // estado del animator caminando de espaldas (zombie_back_walk2)
-    private bool mirandoNorte = false;           // para solo cambiar la animacion cuando cambia la direccion
+    public Animator animator;                    // animator del sprite (zombie_sprite_animator)
+    public Vector3 norte = Vector3.forward;      // direccion "norte" del mapa (+Z); el sur es -norte
+    public float norte_angulo = 45f;             // si la mirada esta a menos de estos grados del norte (o del sur), usa ese sprite
+    // parametro int del animator: 0 = lado (ZombieWalk), 1 = norte (ZombieWalkNorth), 2 = sur (ZombieWalkSouth)
+    // las transiciones (Any State -> estado) viven en zombie_sprite_animator.controller
+    private static readonly int DireccionHash = Animator.StringToHash("Direccion");
+    private const int DIR_LADO = 0, DIR_NORTE = 1, DIR_SUR = 2;
 
     void Start()
     {
@@ -58,8 +59,8 @@ public class S9_EnemigoCilindro : MonoBehaviour
         ActualizarSpriteDireccion();
     }
 
-    // cuando el zombie mira hacia el norte del mapa se ve de espaldas (zombie_back_walk2),
-    // en cualquier otra direccion usa la animacion normal
+    // le dice al animator hacia donde mira el zombie; el animator escoge la animacion:
+    //  norte -> de espaldas (zombie_back_walk2), sur -> de frente (zombie_walkin_foward1), lados -> ZombieWalk
     private void ActualizarSpriteDireccion()
     {
         if (muerto || animator == null) return;
@@ -67,11 +68,11 @@ public class S9_EnemigoCilindro : MonoBehaviour
         Vector3 plano = new Vector3(mirada.x, 0, mirada.z);
         if (plano.sqrMagnitude < 0.0001f) return;
 
-        bool haciaNorte = Vector3.Angle(plano, norte) < norte_angulo;
-        if (haciaNorte == mirandoNorte) return;   // no cambio de direccion: no reinicia la animacion
+        int dir = DIR_LADO;
+        if (Vector3.Angle(plano, norte) < norte_angulo) dir = DIR_NORTE;
+        else if (Vector3.Angle(plano, -norte) < norte_angulo) dir = DIR_SUR;
 
-        mirandoNorte = haciaNorte;
-        animator.Play(haciaNorte ? estado_norte : estado_caminar);
+        animator.SetInteger(DireccionHash, dir);   // si no cambia, el animator sigue en el mismo estado sin reiniciar
     }
 
     // empuja al zombie lejos de Velma, sin atravesar paredes (revisa el grid)

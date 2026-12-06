@@ -241,28 +241,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: zombie_sprite_walk_1_5
-      rect:
-        serializedVersion: 2
-        x: 807
-        y: 12
-        width: 91
-        height: 156
-      alignment: 9
-      pivot: {x: 0.4275, y: 0.4968}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 73c9c493c102c6f92956a7bcf29499b7
-      internalID: 7162615031646665262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: zombie_sprite_walk_1_6
       rect:
         serializedVersion: 2
@@ -285,20 +263,10 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 653cae412a5c5bb50800000000000000
-      internalID: 6608405328162374486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 805d30149051d20498d908b40a7ade95
     internalID: 0
     vertices: []
     indices: 
