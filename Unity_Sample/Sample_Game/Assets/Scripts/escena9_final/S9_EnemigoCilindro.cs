@@ -22,9 +22,18 @@ public class S9_EnemigoCilindro : MonoBehaviour
     [HideInInspector] public Vector3 mirada;    // hacia donde mira el cono (independiente de la rotacion del transform/sprite)
     private S9_EnemyStateMachine esm;           // la estate machine que cambia los estados del enemigo (perseguir, patrullar, muerto)
 
+    [Header("Sprite segun direccion")]
+    public Animator animator;                    // animator del sprite (ZombieWalk / ZombieWalkNorth)
+    public Vector3 norte = Vector3.forward;      // direccion "norte" del mapa (+Z)
+    public float norte_angulo = 45f;             // si la mirada esta a menos de estos grados del norte, usa el sprite de espaldas
+    public string estado_caminar = "ZombieWalk";        // estado del animator caminando de frente/lado
+    public string estado_norte = "ZombieWalkNorth";     // estado del animator caminando de espaldas (zombie_back_walk2)
+    private bool mirandoNorte = false;           // para solo cambiar la animacion cuando cambia la direccion
+
     void Start()
     {
         sprender = GetComponent<SpriteRenderer>();
+        if (animator == null) animator = GetComponent<Animator>();
 
         // Rigidbody kinematic: se sigue moviendo por transform, pero Unity detecta bien sus choques con Velma
         Rigidbody rb = GetComponent<Rigidbody>();
@@ -46,6 +55,23 @@ public class S9_EnemigoCilindro : MonoBehaviour
             return;
         }
         esm.Update();
+        ActualizarSpriteDireccion();
+    }
+
+    // cuando el zombie mira hacia el norte del mapa se ve de espaldas (zombie_back_walk2),
+    // en cualquier otra direccion usa la animacion normal
+    private void ActualizarSpriteDireccion()
+    {
+        if (muerto || animator == null) return;
+
+        Vector3 plano = new Vector3(mirada.x, 0, mirada.z);
+        if (plano.sqrMagnitude < 0.0001f) return;
+
+        bool haciaNorte = Vector3.Angle(plano, norte) < norte_angulo;
+        if (haciaNorte == mirandoNorte) return;   // no cambio de direccion: no reinicia la animacion
+
+        mirandoNorte = haciaNorte;
+        animator.Play(haciaNorte ? estado_norte : estado_caminar);
     }
 
     // empuja al zombie lejos de Velma, sin atravesar paredes (revisa el grid)
