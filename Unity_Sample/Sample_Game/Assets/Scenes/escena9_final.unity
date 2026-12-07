@@ -5628,6 +5628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S9_PisoTextura
   ancho_textura: 160
+  aleatorio: 1
   desplazamiento: {x: 0, y: 0}
 --- !u!1 &1609647582
 GameObject:
@@ -6246,6 +6247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S9_PisoTextura
   ancho_textura: 160
+  aleatorio: 1
   desplazamiento: {x: 0, y: 0}
 --- !u!1 &1785815876
 GameObject:
@@ -7051,6 +7053,7 @@ MonoBehaviour:
   hachazo: {fileID: 8300000, guid: f7b55c927717f9f22a7b4d9ba6ca56d2, type: 3}
   airWush: {fileID: 8300000, guid: 69a72709d1bd355d8bbdfb4fa28485d4, type: 3}
   background: {fileID: 0}
+  movingStone: {fileID: 8300000, guid: 1999e52f14e16854a83b17b25b13035c, type: 3}
 --- !u!82 &2072925806
 AudioSource:
   m_ObjectHideFlags: 0
