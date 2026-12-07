@@ -19,12 +19,11 @@ public class S9_EMuertoState : S9_IEnemyState
         Debug.Log("Estado: Bien Muerto");
 
         // Solo se puede morir una vez
+        // la animacion ZombieDeath ya lo tira al suelo: el sprite no se rota ni se mueve
         if (enemy.muerto == false)
         {
-            Transform t = enemy.transform;
-            t.Rotate(t.right, -90f, Space.World); // rotar
-            t.position += Vector3.down * (t.localScale.y - t.localScale.x / 2f);  // acostar sobre el suelo
             enemy.muerto = true;
+            enemy.AnimarMuerte();       // se reproduce una vez y queda el cadaver quieto
             enemy.DesactivarFisica();   // sin collider ni rigidbody: solo queda el sprite en el suelo
         }
     }

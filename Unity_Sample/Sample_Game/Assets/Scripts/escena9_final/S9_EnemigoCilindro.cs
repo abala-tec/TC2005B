@@ -31,7 +31,9 @@ public class S9_EnemigoCilindro : MonoBehaviour
     //  Direccion (int):      0 = lado, 1 = norte (ZombieWalkNorth), 2 = sur (ZombieWalkSouth)
     //  Persiguiendo (bool):  de lado corre (ZombieRun) en vez de caminar (ZombieWalk)
     //  VelocidadAnim (float): multiplica la velocidad de ZombieWalkNorth / ZombieWalkSouth
+    //  Muerto (bool):        reproduce ZombieDeath una vez y se queda en el ultimo cuadro (el cadaver)
     private static readonly int DireccionHash = Animator.StringToHash("Direccion");
+    private static readonly int MuertoHash = Animator.StringToHash("Muerto");
     private static readonly int PersiguiendoHash = Animator.StringToHash("Persiguiendo");
     private static readonly int VelocidadAnimHash = Animator.StringToHash("VelocidadAnim");
     private const int DIR_LADO = 0, DIR_NORTE = 1, DIR_SUR = 2;
@@ -133,6 +135,13 @@ public class S9_EnemigoCilindro : MonoBehaviour
         retroceso_vel = lejos.normalized * (retroceso_distancia / retroceso_tiempo);
         retroceso_timer = retroceso_tiempo;
         return true;
+    }
+
+    // animacion de muerte (zombie_sprite_kill_1): se reproduce una vez y queda el cadaver en el ultimo cuadro
+    public void AnimarMuerte()
+    {
+        if (animator == null) animator = GetComponent<Animator>();
+        if (animator != null) animator.SetBool(MuertoHash, true);
     }
 
     // apaga la fisica del zombie muerto: solo queda el sprite en el suelo
