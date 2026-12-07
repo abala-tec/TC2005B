@@ -5921,7 +5921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S9_EnemigoCilindro
   jugador: {fileID: 1274197755}
   patrol_vel: 1
-  chace_vel: 1
+  chace_vel: 5
   chace_check_time: 0.25
   vision_rango: 10
   vision_angulo: 90
@@ -5935,9 +5935,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   norte: {x: 0, y: 0, z: 1}
   norte_angulo: 45
-  estado_caminar: ZombieWalk
-  estado_norte: ZombieWalkNorth
-  estado_sur: ZombieWalkSouth
+  velocidad_anim_perseguir: 2
 --- !u!95 &1729922973
 Animator:
   serializedVersion: 7

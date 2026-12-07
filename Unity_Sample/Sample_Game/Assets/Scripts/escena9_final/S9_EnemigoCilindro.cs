@@ -26,9 +26,14 @@ public class S9_EnemigoCilindro : MonoBehaviour
     public Animator animator;                    // animator del sprite (zombie_sprite_animator)
     public Vector3 norte = Vector3.forward;      // direccion "norte" del mapa (+Z); el sur es -norte
     public float norte_angulo = 45f;             // si la mirada esta a menos de estos grados del norte (o del sur), usa ese sprite
-    // parametro int del animator: 0 = lado (ZombieWalk), 1 = norte (ZombieWalkNorth), 2 = sur (ZombieWalkSouth)
-    // las transiciones (Any State -> estado) viven en zombie_sprite_animator.controller
+    public float velocidad_anim_perseguir = 2f;  // que tan rapido se reproducen ZombieWalkNorth / ZombieWalkSouth al perseguir
+    // parametros del animator (las transiciones Any State -> estado viven en zombie_sprite_animator.controller):
+    //  Direccion (int):      0 = lado, 1 = norte (ZombieWalkNorth), 2 = sur (ZombieWalkSouth)
+    //  Persiguiendo (bool):  de lado corre (ZombieRun) en vez de caminar (ZombieWalk)
+    //  VelocidadAnim (float): multiplica la velocidad de ZombieWalkNorth / ZombieWalkSouth
     private static readonly int DireccionHash = Animator.StringToHash("Direccion");
+    private static readonly int PersiguiendoHash = Animator.StringToHash("Persiguiendo");
+    private static readonly int VelocidadAnimHash = Animator.StringToHash("VelocidadAnim");
     private const int DIR_LADO = 0, DIR_NORTE = 1, DIR_SUR = 2;
 
     void Start()
@@ -59,11 +64,16 @@ public class S9_EnemigoCilindro : MonoBehaviour
         ActualizarSpriteDireccion();
     }
 
-    // le dice al animator hacia donde mira el zombie; el animator escoge la animacion:
-    //  norte -> de espaldas (zombie_back_walk2), sur -> de frente (zombie_walkin_foward1), lados -> ZombieWalk
+    // le dice al animator hacia donde mira el zombie y si persigue; el animator escoge la animacion:
+    //  norte -> de espaldas (zombie_back_walk2), sur -> de frente (zombie_walkin_foward1),
+    //  lados -> ZombieWalk (patrulla) o ZombieRun (persigue). Norte/sur se reproducen mas rapido al perseguir.
     private void ActualizarSpriteDireccion()
     {
         if (muerto || animator == null) return;
+
+        bool persiguiendo = esm.EstadoActual is S9_EPerseguirState;
+        animator.SetBool(PersiguiendoHash, persiguiendo);
+        animator.SetFloat(VelocidadAnimHash, persiguiendo ? velocidad_anim_perseguir : 1f);
 
         Vector3 plano = new Vector3(mirada.x, 0, mirada.z);
         if (plano.sqrMagnitude < 0.0001f) return;
