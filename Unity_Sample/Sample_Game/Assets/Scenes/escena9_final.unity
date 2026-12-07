@@ -5513,6 +5513,7 @@ GameObject:
   - component: {fileID: 1607324976}
   - component: {fileID: 1607324975}
   - component: {fileID: 1607324974}
+  - component: {fileID: 1607324978}
   m_Layer: 7
   m_Name: Plane
   m_TagString: Untagged
@@ -5614,6 +5615,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1986448663}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1607324978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607324973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6299d24405d33d740895a440eaf49dc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S9_PisoTextura
+  ancho_textura: 160
+  desplazamiento: {x: 0, y: 0}
 --- !u!1 &1609647582
 GameObject:
   m_ObjectHideFlags: 0
@@ -6116,6 +6131,7 @@ GameObject:
   - component: {fileID: 1782028718}
   - component: {fileID: 1782028717}
   - component: {fileID: 1782028716}
+  - component: {fileID: 1782028719}
   m_Layer: 7
   m_Name: Plane
   m_TagString: Untagged
@@ -6217,6 +6233,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1782028714}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1782028719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782028714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6299d24405d33d740895a440eaf49dc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S9_PisoTextura
+  ancho_textura: 160
+  desplazamiento: {x: 0, y: 0}
 --- !u!1 &1785815876
 GameObject:
   m_ObjectHideFlags: 0
