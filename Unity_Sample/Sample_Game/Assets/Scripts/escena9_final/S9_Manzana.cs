@@ -277,6 +277,7 @@ public class S9_Manzana : MonoBehaviour
     IEnumerator Aparecer(List<Transform> paredes, List<S9_EnemigoCilindro> nuevos)
     {
         S9_SoundControl.play_moving_stone();
+        S9_Score.LevelUp();
         StartCoroutine(SalirDelSuelo(paredes, temblor));                              // paredes tiemblan
         yield return SalirDelSuelo(nuevos.ConvertAll(e => e.transform), 0f);         // enemigos no
         foreach (S9_EnemigoCilindro e in nuevos) e.enabled = true;                   // su FSM arranca ya afuera

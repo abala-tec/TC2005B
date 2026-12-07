@@ -313,6 +313,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
             {
                 Vector3 away = transform.position - collision.transform.position;  // vector entre el enemigo y el jugador
                 away.y = 0f;  // y is not important here
+                S9_Score.quitarCorazon();
 
                 if (away.sqrMagnitude > 0.0001f)  // evita normalizar un vector zero (intestable por punto floante)
                 {

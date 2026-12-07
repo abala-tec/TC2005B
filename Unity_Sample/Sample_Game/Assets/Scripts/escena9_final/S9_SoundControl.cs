@@ -2,12 +2,10 @@ using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-[RequireComponent(typeof(AudioSource))]
+
 public class S9_SoundControl : MonoBehaviour
 {
     public AudioClip hit;   // sin static: asi salen en el Inspector
-    public AudioClip won;
-    [FormerlySerializedAs("kick")]
     public AudioClip hachazo;  // cuando el hachazo de velma le pega a un enemigo
     public AudioClip airWush;  // cada vez que velma tira un hachazo (aunque no pegue)
     public AudioClip background;  // musica de background 
