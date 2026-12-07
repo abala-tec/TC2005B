@@ -11,6 +11,7 @@ public class S9_SoundControl : MonoBehaviour
     public AudioClip hachazo;  // cuando el hachazo de velma le pega a un enemigo
     public AudioClip airWush;  // cada vez que velma tira un hachazo (aunque no pegue)
     public AudioClip background;  // musica de background 
+    public AudioClip movingStone; // sonido para cuando las paredes salen
 
     private AudioSource asource;
     private static S9_SoundControl instancia;
@@ -41,5 +42,10 @@ public class S9_SoundControl : MonoBehaviour
     public static void play_airWush()
     {
         instancia.asource.PlayOneShot(instancia.airWush);
+    }
+
+    public static void play_moving_stone()
+    {
+        instancia.asource.PlayOneShot(instancia.movingStone);
     }
 }
