@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/escena3_math.unity
     guid: e2d993161b724472919f5493589dea5d
+  - enabled: 1
+    path: Assets/Scenes/escena9_final.unity
+    guid: f6d5a395ee2c427fbe8d9042396728af
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

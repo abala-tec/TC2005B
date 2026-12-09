@@ -226,6 +226,8 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         sprite_animator.ResetTrigger("hack");
         sprite_animator.ResetTrigger("push");
         sprite_animator.SetBool("isDead", true);
+
+        S9_Score.GameOver();   // YOU DIED + boton Continue + sonido
     }
 
     public void DisableControls(bool value)
