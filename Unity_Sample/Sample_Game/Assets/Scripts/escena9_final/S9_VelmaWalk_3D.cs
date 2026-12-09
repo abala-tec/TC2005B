@@ -44,6 +44,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     private Vector2 empuje_dir;   // bandera para darle el empujon a velma
     private bool velma_empujada = false;
     public bool atrapada = false;  // true = tiene una piedra encima (no se mueve hasta que se la quiten)
+    public bool muerta = false;    // true = se quedo sin corazones (animacion de muerte, ya no se mueve)
 
 
     void Start()
@@ -70,6 +71,13 @@ public class S9_VelmaWalk_3D : MonoBehaviour
 
     void Update()
     {
+        // muerta: solo cae al suelo (gravedad), sin controles
+        if (muerta)
+        {
+            rb.linearVelocity = new Vector3(0f, 0f, 0f);
+            return;
+        }
+
         // con la piedra encima: agachada y quieta (el rigidbody esta en kinematic, no se calcula fisica)
         if (atrapada) return;
 
@@ -199,6 +207,27 @@ public class S9_VelmaWalk_3D : MonoBehaviour
 
     }
 
+    // Velma se quedo sin corazones: reproduce la animacion de muerte (VelmaDeath) y se queda tirada.
+    // El Animator pasa de Any State a VelmaDeath cuando isDead = true (la animacion no hace loop:
+    // se queda en el ultimo frame).
+    public void Morir()
+    {
+        if (muerta) return;
+        muerta = true;
+
+        controls_disabled = true;
+        horizontal = Vector2.zero;
+        hachazoTimer = 0f;
+        velma_empujada = false;
+        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+
+        sprite_animator.SetBool("isRunning", false);
+        sprite_animator.SetBool("isDucking", false);
+        sprite_animator.ResetTrigger("hack");
+        sprite_animator.ResetTrigger("push");
+        sprite_animator.SetBool("isDead", true);
+    }
+
     public void DisableControls(bool value)
     {
         if (atrapada) value = true;   // con una piedra encima nadie le regresa los controles
@@ -302,6 +331,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     // revisamos si velma fue tocada por el enemigo
     bool CheckEnemyHit(Collision collision)
     {
+        if (muerta) return false;                   // ya muerta: no recibe mas golpes
         if (invulnerableTimer > 0f) return false;   // recien golpeada: no recibe otro golpe
 
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemigos"))
@@ -314,6 +344,13 @@ public class S9_VelmaWalk_3D : MonoBehaviour
                 Vector3 away = transform.position - collision.transform.position;  // vector entre el enemigo y el jugador
                 away.y = 0f;  // y is not important here
                 S9_Score.quitarCorazon();
+
+                if (S9_Score.SinCorazones())   // ultimo corazon: Velma muere
+                {
+                    S9_SoundControl.play_hit();
+                    Morir();
+                    return true;
+                }
 
                 if (away.sqrMagnitude > 0.0001f)  // evita normalizar un vector zero (intestable por punto floante)
                 {

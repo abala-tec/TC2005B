@@ -8,6 +8,7 @@ public class S9_Score : MonoBehaviour
     static public S9_Score instancia;
     public GameObject[] corazones;
     public GameObject levelUI;
+    public GameObject deadScreen;
     private int lcnt;
     
 
@@ -26,6 +27,15 @@ public class S9_Score : MonoBehaviour
                 break;
             }
         }
+    }
+
+    // true = ya no queda ningun corazon activo (Velma muere)
+    public static bool SinCorazones()
+    {
+        foreach (GameObject c in instancia.corazones)
+            if (c.activeSelf) return false;
+        instancia.deadScreen.SetActive(true);
+        return true;
     }
 
     public static void LevelUp()
