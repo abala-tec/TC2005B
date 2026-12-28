@@ -1,0 +1,299 @@
+fileFormatVersion: 2
+guid: b14600b805dec1243ba60ec80fcb3e95
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2282483619578500102
+    second: velma_sprite_onfour_up1_0
+  - first:
+      213: -2008492550
+    second: velma_sprite_onfour_up1_1
+  - first:
+      213: -685848701
+    second: velma_sprite_onfour_up1_2
+  - first:
+      213: -636675059
+    second: velma_sprite_onfour_up1_3
+  - first:
+      213: 178589893
+    second: velma_sprite_onfour_up1_4
+  - first:
+      213: -2006539714
+    second: velma_sprite_onfour_up1_5
+  - first:
+      213: 1351755997
+    second: velma_sprite_onfour_up1_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 320
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 75
+        width: 188
+        height: 167
+      alignment: 9
+      pivot: {x: 0.5, y: 0.71856}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb2069bd3df250e0800000000000000
+      internalID: -2282483619578500102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_1
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 65
+        width: 184
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.62500}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8833c0714f6027a2c9925b479b332916
+      internalID: -2008492550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_2
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 60
+        width: 177
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.60000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec5e81abf6f83efb28e46e54da19854
+      internalID: -685848701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_3
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 60
+        width: 164
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5, y: 0.54795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67fcfb23daa27c2ebb25982f287cc77
+      internalID: -636675059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_4
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 65
+        width: 165
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5, y: 0.51724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac9a4c42ae3d2dc6954adb1cdf94e36
+      internalID: 178589893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_5
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 67
+        width: 158
+        height: 228
+      alignment: 9
+      pivot: {x: 0.5, y: 0.52632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a0eee79f6667268907079070efec8a
+      internalID: -2006539714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: velma_sprite_onfour_up1_6
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 58
+        width: 158
+        height: 243
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49383}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909e4db49780805830f0a80c37e13b7f
+      internalID: 1351755997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      velma_sprite_onfour_up1_0: -2282483619578500102
+      velma_sprite_onfour_up1_1: -2008492550
+      velma_sprite_onfour_up1_2: -685848701
+      velma_sprite_onfour_up1_3: -636675059
+      velma_sprite_onfour_up1_4: 178589893
+      velma_sprite_onfour_up1_5: -2006539714
+      velma_sprite_onfour_up1_6: 1351755997
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

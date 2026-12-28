@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;   // el proyecto solo usa el nuevo Input System
 public class S9_RockDragDrop : MonoBehaviour
 {
     public float distanciaCerca = 1.0f;     // que tan cerca de la orilla del ataud debe estar Velma para esconderse
+    public float duracionGatear = 0.5f;     // segundos que tarda en entrar o salir (igual que los clips VelmaOnFourDown / VelmaOnFourUp)
     public GameObject replacementPrefab;
     public float hachazoFuerza = 0.3f;      // impulso de cada pieza hacia el lado opuesto al golpe (masa pieza = 0.1)
     public float hachazoDispersion = 0.1f;  // impulso hacia afuera del centro de la caja (que se abra)
@@ -18,6 +19,9 @@ public class S9_RockDragDrop : MonoBehaviour
     private Collider rockCollider;
     private bool velmaOculta = false;   // true = Velma esta escondida en ESTE ataud
     private Vector3 posicionEntrada;    // donde estaba Velma al esconderse (ahi mismo sale)
+    private bool saliendo = false;      // true = solto F y va saliendo
+    private float avance = 0f;          // 0 a 1: que tanto lleva de entrar o de salir
+    private Vector3 desde, hasta;       // recorrido de la entrada o de la salida
     public Material outlineMaterial;  // RockOutline_Rojo: contorno palpitante cuando Velma esta cerca o adentro
     private Material outlineInstancia; // copia propia (cada ataud tiene su centro)
     private bool contornoVisible = false;
@@ -84,24 +88,47 @@ public class S9_RockDragDrop : MonoBehaviour
         return d.magnitude <= distanciaCerca;
     }
 
-    // mete a Velma al ataud: queda en su centro (casilla bloqueada del grid), agachada y sin controles
+    // Velma empieza a gatear hacia el centro del ataud (casilla bloqueada del grid), sin controles
     private void Ocultar()
     {
         velmaOculta = true;
+        saliendo = false;
         posicionEntrada = player.transform.position;
-        velma3D.Atrapar(true);   // primero sin collider: asi no choca con el ataud al entrar
+        velma3D.Atrapar(true);   // sin collider: asi no choca con el ataud al entrar
 
         Vector3 centro = rockCollider.bounds.center;
-        player.transform.position = new Vector3(centro.x, posicionEntrada.y, centro.z);
+        Recorrer(new Vector3(centro.x, posicionEntrada.y, centro.z));
     }
 
-    // saca a Velma por donde entro y le regresa los controles
+    // Velma se levanta mientras regresa a donde estaba (aunque no haya terminado de entrar)
     private void Salir()
     {
-        velmaOculta = false;
-        player.transform.position = posicionEntrada;   // antes de prender su collider: si no, el ataud la avienta
-        velma3D.Atrapar(false);
-        velma3D.DisableControls(false);
+        saliendo = true;
+        Recorrer(posicionEntrada);
+    }
+
+    private void Recorrer(Vector3 destino)
+    {
+        desde = player.transform.position;
+        hasta = destino;
+        avance = 0f;
+        velma3D.Gatear(!saliendo, hasta.x - desde.x);
+    }
+
+    // mueve a Velma: al entrar arranca lento y al salir termina lento, para que se vea la animacion fuera del ataud
+    private void MoverVelma()
+    {
+        if (avance >= 1f) return;   // ya esta adentro, quieta
+        avance = Mathf.Min(1f, avance + Time.deltaTime / Mathf.Max(0.01f, duracionGatear));
+        float k = saliendo ? 1f - (1f - avance) * (1f - avance) : avance * avance;
+        player.transform.position = Vector3.Lerp(desde, hasta, k);
+
+        if (saliendo && avance >= 1f)   // ya esta afuera: recupera su collider y sus controles
+        {
+            velmaOculta = false;
+            velma3D.Atrapar(false);
+            velma3D.DisableControls(false);
+        }
     }
 
     static Vector3 CentroMallas(GameObject g)
@@ -166,7 +193,8 @@ public class S9_RockDragDrop : MonoBehaviour
 
         if (velmaOculta)
         {
-            if (!fPresionada) Salir();
+            if (!fPresionada && !saliendo) Salir();
+            MoverVelma();
             return;   // el contorno sigue prendido mientras esta adentro
         }
 

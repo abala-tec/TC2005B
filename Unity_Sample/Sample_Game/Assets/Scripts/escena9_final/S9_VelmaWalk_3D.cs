@@ -79,7 +79,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
             return;
         }
 
-        // dentro del ataud: agachada y quieta (el rigidbody esta en kinematic, no se calcula fisica)
+        // dentro del ataud: la mueve S9_RockDragDrop (el rigidbody esta en kinematic, no se calcula fisica)
         if (atrapada) return;
 
         if (velma_empujada)  // cuando el enemigo empuja  a velma
@@ -264,11 +264,10 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     {
         if (atrapada) value = true;   // dentro del ataud nadie le regresa los controles
         controls_disabled = value;
-        sprite_animator.SetBool("isDucking", value);
     }
 
     // Velma se esconde en un ataud (true) o sale de el (false).
-    // Atrapada: sin collider (cabe dentro del ataud y nadie la golpea), congelada y agachada (isDucking).
+    // Atrapada: sin collider (cabe dentro del ataud y nadie la golpea), congelada y sin controles.
     public void Atrapar(bool value)
     {
         atrapada = value;
@@ -283,9 +282,17 @@ public class S9_VelmaWalk_3D : MonoBehaviour
 
         foreach (Collider c in GetComponents<Collider>()) c.enabled = !value;
 
-        controls_disabled = true;                    // al salir, DisableControls(false) la levanta
-        sprite_animator.SetBool("isDucking", true);
+        controls_disabled = true;                    // al salir, DisableControls(false) le regresa los controles
         sprite_animator.SetBool("isRunning", false);
+    }
+
+    // animacion de gatear: true = se agacha para entrar al ataud (se queda en cuatro patas), false = se levanta al salir.
+    // dirX = hacia donde se mueve en X, para voltear el sprite
+    public void Gatear(bool entrando, float dirX)
+    {
+        if (Mathf.Abs(dirX) > 0.01f) sprite_render.flipX = dirX < 0f;
+        sprite_animator.ResetTrigger(entrando ? "onFourUp" : "onFourDown");
+        sprite_animator.SetTrigger(entrando ? "onFourDown" : "onFourUp");
     }
 
     void OnCollisionEnter(Collision collision)
