@@ -43,7 +43,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     private bool controls_disabled = false;
     private Vector2 empuje_dir;   // bandera para darle el empujon a velma
     private bool velma_empujada = false;
-    public bool atrapada = false;  // true = tiene una piedra encima (no se mueve hasta que se la quiten)
+    public bool atrapada = false;  // true = escondida dentro de un ataud (no se mueve hasta que suelten F)
     public bool muerta = false;    // true = se quedo sin corazones (animacion de muerte, ya no se mueve)
 
 
@@ -78,7 +78,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
             return;
         }
 
-        // con la piedra encima: agachada y quieta (el rigidbody esta en kinematic, no se calcula fisica)
+        // dentro del ataud: agachada y quieta (el rigidbody esta en kinematic, no se calcula fisica)
         if (atrapada) return;
 
         Keyboard kb = Keyboard.current;
@@ -232,16 +232,17 @@ public class S9_VelmaWalk_3D : MonoBehaviour
 
     public void DisableControls(bool value)
     {
-        if (atrapada) value = true;   // con una piedra encima nadie le regresa los controles
+        if (atrapada) value = true;   // dentro del ataud nadie le regresa los controles
         controls_disabled = value;
         sprite_animator.SetBool("isDucking", value);
     }
 
-    // la piedra cae encima de Velma (true) o se la quitan de encima (false).
-    // Atrapada: sin collider (la piedra la atraviesa y toca el suelo), congelada y agachada (isDucking).
+    // Velma se esconde en un ataud (true) o sale de el (false).
+    // Atrapada: sin collider (cabe dentro del ataud y nadie la golpea), congelada y agachada (isDucking).
     public void Atrapar(bool value)
     {
         atrapada = value;
+        hachazoTimer = 0f;        // un hachazo a medias no continua al salir
 
         horizontal = Vector2.zero;
         vy = 0f;
@@ -250,7 +251,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
 
         foreach (Collider c in GetComponents<Collider>()) c.enabled = !value;
 
-        controls_disabled = true;                    // al salir sigue agachada hasta que suelten la piedra
+        controls_disabled = true;                    // al salir, DisableControls(false) la levanta
         sprite_animator.SetBool("isDucking", true);
         sprite_animator.SetBool("isRunning", false);
     }

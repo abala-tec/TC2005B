@@ -69,30 +69,6 @@ public class S9_Grid : MonoBehaviour
         return p;
     }
 
-    // esquinas (min y max en X,Z) de las casillas que bloquea este collider, con la MISMA prueba que calculaGrid
-    // (CheckBox por casilla engordada por 'margen'), solo que a la altura del collider: sirve aunque este en el aire
-    public void RectBloqueado(Collider col, out Vector3 min, out Vector3 max)
-    {
-        Vector3 o = Origen();
-        Bounds b = col.bounds;
-        Vector3 mitad = new Vector3(celda / 2f + margen, b.extents.y, celda / 2f + margen);
-        int x0 = Mathf.FloorToInt((b.min.x - margen - o.x) / celda) - 1, x1 = Mathf.FloorToInt((b.max.x + margen - o.x) / celda) + 1;
-        int z0 = Mathf.FloorToInt((b.min.z - margen - o.z) / celda) - 1, z1 = Mathf.FloorToInt((b.max.z + margen - o.z) / celda) + 1;
-        int ax = int.MaxValue, az = int.MaxValue, bx = int.MinValue, bz = int.MinValue;
-        Collider[] toca = new Collider[16];
-        for (int x = x0; x <= x1; x++)
-            for (int z = z0; z <= z1; z++)
-            {
-                Vector3 centro = new Vector3(o.x + (x + 0.5f) * celda, b.center.y, o.z + (z + 0.5f) * celda);
-                int n = Physics.OverlapBoxNonAlloc(centro, mitad, toca, Quaternion.identity, 1 << col.gameObject.layer);
-                if (System.Array.IndexOf(toca, col, 0, n) < 0) continue;
-                ax = Mathf.Min(ax, x); az = Mathf.Min(az, z); bx = Mathf.Max(bx, x); bz = Mathf.Max(bz, z);
-            }
-        if (ax == int.MaxValue) { min = max = b.center; return; }   // no toca ninguna casilla
-        min = new Vector3(o.x + ax * celda, 0f, o.z + az * celda);
-        max = new Vector3(o.x + (bx + 1) * celda, 0f, o.z + (bz + 1) * celda);
-    }
-
     public Vector2Int MundoACelda(Vector3 p)
     {
         int x = Mathf.FloorToInt((p.x - origen.x) / celda);
