@@ -14,6 +14,8 @@ public class S9_EnemigoCilindro : MonoBehaviour
     public int golpes_persiguiendo = 3;          // hachazos que necesita para morir si esta persiguiendo a Velma (patrullando muere de 1)
     public float retroceso_distancia = 1.0f;     // cuanto retrocede al recibir un hachazo (unidades = tiles)
     public float retroceso_tiempo = 0.25f;       // cuanto dura el retroceso (no camina ni golpea mientras retrocede)
+    public float pausa_ataque = 0.8f;            // segundos que se queda quieto despues de golpear a Velma (0 = sin pausa)
+    private float pausa_timer = 0f;              // > 0 = esta en pausa entre ataques
     public bool muerto = false;                  // pa cuando que no se puera 2 pinches veces
     private int golpes_recibidos = 0;            // hachazos que lleva mientras persigue
     private Vector3 retroceso_vel;               // velocidad del retroceso (direccion lejos de Velma)
@@ -60,6 +62,14 @@ public class S9_EnemigoCilindro : MonoBehaviour
         if (retroceso_timer > 0f)
         {
             Retroceder();
+            return;
+        }
+
+        // pausa entre ataques: quieto y con la animacion congelada (la FSM espera)
+        if (pausa_timer > 0f)
+        {
+            pausa_timer -= Time.deltaTime;
+            if (animator != null) animator.speed = pausa_timer > 0f ? 0f : 1f;
             return;
         }
         esm.Update();
@@ -141,7 +151,12 @@ public class S9_EnemigoCilindro : MonoBehaviour
     public void AnimarMuerte()
     {
         if (animator == null) animator = GetComponent<Animator>();
-        if (animator != null) animator.SetBool(MuertoHash, true);
+        pausa_timer = 0f;   // murio durante la pausa: descongela la animacion
+        if (animator != null)
+        {
+            animator.speed = 1f;
+            animator.SetBool(MuertoHash, true);
+        }
     }
 
     // apaga la fisica del zombie muerto: solo queda el sprite en el suelo
@@ -158,7 +173,11 @@ public class S9_EnemigoCilindro : MonoBehaviour
         if (muerto) return false;   // ya esta muerto: no vuelve a entrar al estado
         if (retroceso_timer > 0f) return false;   // mientras retrocede no golpea
 
-        return EnFrente(puntoContacto);   // golpea solo si Velma esta enfrente (dentro de golpe_angulo)
+        if (pausa_timer > 0f) return false;       // en pausa entre ataques tampoco
+
+        if (!EnFrente(puntoContacto)) return false;   // golpea solo si Velma esta enfrente (dentro de golpe_angulo)
+        pausa_timer = pausa_ataque;                   // conecto: se detiene un poco antes del siguiente ataque
+        return true;
     }
 
     // Velma esta enfrente si el angulo entre la mirada y Velma es menor a la mitad de golpe_angulo

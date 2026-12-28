@@ -18,8 +18,8 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     public float maxHorizontalSpeed = 6f;     // tope bajo, ni los empujones la lanzan lejos
     [FormerlySerializedAs("kickImpulse")]
     public float hachazoImpulso = 1.5f;       // empujon corto al dar el hachazo (shove)
-    [FormerlySerializedAs("kickBack")]
-    public float knockBack = 5f;              // retroceso al ser golpeada por un zombie
+    public float knockBackDistancia = 2.5f;   // unidades que retrocede al ser golpeada por un zombie
+    public float knockBackTiempo = 0.3f;      // segundos que dura el retroceso (sin controles)
 
     [Header("Combate")]
     public float hachazoDuracion = 0.25f;     // cuanto tiempo el hachazo esta "activo" (puede pegar)
@@ -43,6 +43,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     private bool controls_disabled = false;
     private Vector2 empuje_dir;   // bandera para darle el empujon a velma
     private bool velma_empujada = false;
+    private float knockBackTimer = 0f;        // > 0 = esta retrocediendo por un golpe
     public bool atrapada = false;  // true = escondida dentro de un ataud (no se mueve hasta que suelten F)
     public bool muerta = false;    // true = se quedo sin corazones (animacion de muerte, ya no se mueve)
 
@@ -81,6 +82,24 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         // dentro del ataud: agachada y quieta (el rigidbody esta en kinematic, no se calcula fisica)
         if (atrapada) return;
 
+        if (velma_empujada)  // cuando el enemigo empuja  a velma
+        {
+            sprite_animator.SetTrigger("push");  // trigerea la animacion de velma cuando cae (trigger se ejecuta una sola vez)
+            S9_SoundControl.play_hit();  // plays the hit sound
+
+            velma_empujada = false;
+            knockBackTimer = knockBackTiempo;
+            horizontal = Vector2.zero;   // al terminar el retroceso empieza quieta
+            hachazoTimer = 0f;           // el golpe interrumpe el hachazo
+        }
+
+        // mientras retrocede no hay controles, freno ni tope de velocidad (si no, el golpe no se nota)
+        if (knockBackTimer > 0f)
+        {
+            Retroceder();
+            return;
+        }
+
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
@@ -118,9 +137,6 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         // banderas para checar que botones estan presionados
         bool runHeld = kb.leftShiftKey.isPressed || kb.xKey.isPressed;
 
-        // El suelo se detecta con Unity y los Rigidbodies OnCollisionEnter/Stay/Exit
-        if (grounded && vy <= 0f) vy = 0f; // tope para vy, cuando se toca el suelo y la velocidad vertical is negativa
-
         // Re-deefine la velocidad maxima si se esta precionando RUN o no. (en X y Z)
         // si presiona run topSpeed = runSpeed, si no topSpeed = walspeed
         float topSpeed = runHeld ? runSpeed : walkSpeed;
@@ -150,15 +166,6 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         }
 
         if (invulnerableTimer > 0f) invulnerableTimer -= Time.deltaTime;
-
-        if (velma_empujada)  // cuando el enemigo empuja  a velma
-        {
-            sprite_animator.SetTrigger("push");  // trigerea la animacion de velma cuando cae (trigger se ejecuta una sola vez)
-
-            horizontal += empuje_dir * knockBack;   // suma: empuje_dir ya apunta lejos del enemigo
-            velma_empujada = false;
-            S9_SoundControl.play_hit();  // plays the hit sound
-        }
 
         // si se presiono AWSD o arrows
         if (input != Vector2.zero)  // si el Vector de movimiento NO es zero
@@ -192,6 +199,19 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         if (horizontal.magnitude > maxHorizontalSpeed)
             horizontal = horizontal.normalized * maxHorizontalSpeed;
 
+        AplicarGravedad();
+
+        // Aplicar el resultado final la velocidad del rigid body del cubo. 
+        rb.linearVelocity = new Vector3(horizontal.x, vy, horizontal.y);
+
+    }
+
+    // calcula vy: cero en el suelo, cae si esta en el aire
+    void AplicarGravedad()
+    {
+        // El suelo se detecta con Unity y los Rigidbodies OnCollisionEnter/Stay/Exit
+        if (grounded && vy <= 0f) vy = 0f; // tope para vy, cuando se toca el suelo y la velocidad vertical is negativa
+
         // Calculo de la gravedad (cuando no esta en el suelo)
         if (!grounded)
         {
@@ -201,10 +221,19 @@ public class S9_VelmaWalk_3D : MonoBehaviour
             // Esto define un tope maximo para la velocidad en Y (maxFallSpeed)
             vy = Mathf.Max(vy, -maxFallSpeed);
         }
+    }
 
-        // Aplicar el resultado final la velocidad del rigid body del cubo. 
-        rb.linearVelocity = new Vector3(horizontal.x, vy, horizontal.y);
+    // retroceso por el golpe de un zombie: empieza rapido y baja a cero, recorriendo knockBackDistancia
+    // en knockBackTiempo. Se mueve con el rigidbody: paredes y ataudes la detienen.
+    void Retroceder()
+    {
+        float velInicial = 2f * knockBackDistancia / knockBackTiempo;   // el promedio es la mitad: por eso el 2
+        Vector2 vel = empuje_dir * velInicial * (knockBackTimer / knockBackTiempo);
+        knockBackTimer -= Time.deltaTime;
+        if (invulnerableTimer > 0f) invulnerableTimer -= Time.deltaTime;
 
+        AplicarGravedad();
+        rb.linearVelocity = new Vector3(vel.x, vy, vel.y);
     }
 
     // Velma se quedo sin corazones: reproduce la animacion de muerte (VelmaDeath) y se queda tirada.
@@ -219,6 +248,7 @@ public class S9_VelmaWalk_3D : MonoBehaviour
         horizontal = Vector2.zero;
         hachazoTimer = 0f;
         velma_empujada = false;
+        knockBackTimer = 0f;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
 
         sprite_animator.SetBool("isRunning", false);
@@ -243,6 +273,8 @@ public class S9_VelmaWalk_3D : MonoBehaviour
     {
         atrapada = value;
         hachazoTimer = 0f;        // un hachazo a medias no continua al salir
+        knockBackTimer = 0f;      // ni un retroceso
+        velma_empujada = false;
 
         horizontal = Vector2.zero;
         vy = 0f;

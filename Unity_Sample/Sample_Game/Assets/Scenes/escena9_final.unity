@@ -2992,8 +2992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bfc448f69e3444991a82b862d3fedf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S9_RockDragDrop
-  rockStep: 0.5
-  rockRepeat: 0.15
+  distanciaCerca: 1
   replacementPrefab: {fileID: 0}
   hachazoFuerza: 0.3
   hachazoDispersion: 0.1
@@ -3001,7 +3000,6 @@ MonoBehaviour:
   hachazoGiro: 0.01
   player: {fileID: 1274197749}
   outlineMaterial: {fileID: 2100000, guid: f351b5a16aaa45b181c15c54a5f2dbe1, type: 2}
-  colorDestino: {r: 0.2, g: 0.5, b: 1, a: 1}
 --- !u!54 &668406008
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5130,7 +5128,8 @@ MonoBehaviour:
   maxFallSpeed: 15
   maxHorizontalSpeed: 6
   hachazoImpulso: 1.5
-  knockBack: 5
+  knockBackDistancia: 2.5
+  knockBackTiempo: 0.3
   hachazoDuracion: 0.25
   hachazoAlcance: 0.5
   hachazoRadio: 0.3
@@ -5672,8 +5671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bfc448f69e3444991a82b862d3fedf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S9_RockDragDrop
-  rockStep: 0.5
-  rockRepeat: 0.15
+  distanciaCerca: 1
   replacementPrefab: {fileID: 452030777}
   hachazoFuerza: 0.3
   hachazoDispersion: 0.1
@@ -5681,7 +5679,6 @@ MonoBehaviour:
   hachazoGiro: 0.01
   player: {fileID: 1274197749}
   outlineMaterial: {fileID: 2100000, guid: f351b5a16aaa45b181c15c54a5f2dbe1, type: 2}
-  colorDestino: {r: 0.2, g: 0.5, b: 1, a: 1}
 --- !u!54 &1522908560
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5757,8 +5754,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bfc448f69e3444991a82b862d3fedf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S9_RockDragDrop
-  rockStep: 0.5
-  rockRepeat: 0.15
+  distanciaCerca: 1
   replacementPrefab: {fileID: 1261819595}
   hachazoFuerza: 0.3
   hachazoDispersion: 0.1
@@ -5766,7 +5762,6 @@ MonoBehaviour:
   hachazoGiro: 0.01
   player: {fileID: 1274197749}
   outlineMaterial: {fileID: 2100000, guid: f351b5a16aaa45b181c15c54a5f2dbe1, type: 2}
-  colorDestino: {r: 0.2, g: 0.5, b: 1, a: 1}
 --- !u!54 &1560398690
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6593,6 +6588,7 @@ MonoBehaviour:
   golpes_persiguiendo: 3
   retroceso_distancia: 1
   retroceso_tiempo: 0.25
+  pausa_ataque: 0.5
   muerto: 0
   sprender: {fileID: 0}
   mirada: {x: 0, y: 0, z: 0}
