@@ -1,0 +1,118 @@
+El uso de git es basico para el curso, necesito dar un crash curse de git
+para los estudiantes que no sepan usarlo. 
+
+para instalar git en windows: 
+winget install --id Git.Git -e 
+para instalar git en mac:
+brew install git
+
+Empezamons con git clone. (como clonar un repositorio)
+. git clone https://github.com/abala-tec/git-crash.git
+
+configurar git (solo una vez):              
+. git config --global user.name "Tu Nombre"                          
+. git config --global user.email "tu@correo.com"
+
+seguimos con modificacion basica al codigo (en el master branch)
+. git add archivo_nombre (agrega un archivo al commit)
+. git rm --cached  (para retractar un add)
+
+. git status  (muestra tu rama, que cambio y que esta listo para el commit)  
+
+. git commit -m "[nombre de la rama] descripcion del commit"
+. git reset --soft HEAD~1  (para retractar un commit)
+. git show (muestra los cambios hechos por el ultimo commit)
+o 
+. git show <hasgh> (para mostrar los cambios de un hash en especifico)
+
+Creacion de una rama. 
+. que es una rama ? (es un apodo movil al ultimo commit de una linea de trabajo
+
+Proceso para actualizar el codigo y cambiar de rama
+. git checkout "nonmbre de la rama"  o git switch "nombre de la rama" (ojo esto solo te cambia de rama NO actualisa tu codigo)
+. git fetch (actualiza los commits nuevos, sin cambiar archivos)
+. git pull (jala la rama del remoto, actualiza los archivos locales)
+
+. git branch -r  (muestra las ramas remotas)
+. git branch -v  (muestra las ramas locales)
+. git branch -a  (muestra las ramas locales y remotas)
+
+. git checkout -b miramita  (crea una rama que se llama miramita)
+(agrega graficas aqui)
+
+Hacer merge de ramas, las ramas se actualizan una con otra y es un proceso que se puede hacer localmente
+. git switch main  (me cambio a la rama principal main o master)
+. git pull
+. git merge miramita  (los cambios de miramita se meten a main)
+(agrega graficas aqui)
+
+
+Push (es el comando que sube tus commits al servidor remoto.)
+
+Primero hay que hacer login en GitHub suando su cli 
+
+Instalamos primero github cli
+. winget install --id GitHub.cli  (para instalar gh en windows)
+. brew install gh   (para instalar gh en mac)
+
+Para hacer login in github
+. gh auth login (para hacer login, esto va a hacer login y va a abrir el navegador)
+. gh auth setup-git  (para hacer que git use esa sesion)
+
+Despues tenemos que registrar la direccion del repositorio remoto
+git remote set-url origin https://github.com/abala-tec/git-crash.git
+
+Primera vez: dices a dónde y lo guardas
+. git push -u origin miramita
+
+Las siguientes veces: Git ya lo sabe
+. git commit -m "otro cambio"
+. git push
+. git pull  (recordar hacer pull despues del push para actualizar nuestra copia local)
+
+Pull request 
+Despues de hacer un push de una rama nueva, esta va a aparecer en github/gitlab
+(mostrar screenshot de una rama nueva en github)
+Para que nuestros cambios se apliquen a la version remota debemos hacer un pull request de la rama a la que hicimos push. 
+(mostrar captura de pantalla de la ventanda de pr de github)
+Aqui tendremos que comentar que cambios hicimos y por que son necesarios a los otros miembros del equipo. 
+Estos pueden aceptar el pull request y hacer el merge (mostrar screenshots)
+puede pedirnos mas cambios (mostrar screenshot)
+o pueden cancelar nuestro PR (mostrar screenshot)
+
+
+Rebase cambio de la base de una rama. 
+. un rabase solo cambia commit de inicio de una rama. 
+. a veces es necesario si el codigo en que trabajas necesita la funcion que alguien mas ya acabo. 
+. git switch miramita  (git checkout miramita)
+. git rebase ramaobjetivo (rebase a la rama objetivo ramabojetivo)
+(agrega graficas aqui)
+
+
+Como resolver conflictos. 
+Pasa cuando git no puede combinar dos cambios en la misma linea de algun codigo. 
+
+. git status  (muestra el archivo en conflicto)
+
+al abrir el archivo se deberian de ver unas marcas asi:
+
+<<<<<<< HEAD
+lo que hay en tu rama actual
+=======
+lo que viene de la otra rama
+>>>>>>> miramita
+
+Edita el archivo y dejalo como quieres que quede. 
+
+. git add archivo  (agrega el archivo)
+. git commit -m "comentario"  (agrega un commit nuevo que resuelva el conflicto)
+
+Otra forma que NO necesita editar el archivo es,
+quedandote solo la version del archivo de una u otra rama:
+
+. git checkout --ours archivo     (aceptas la versión de tu rama )
+. git checkout --theirs archivo   (aceptas la versión de la otra rama )
+. git add archivo
+. git commit -m "comentario"  (agrega un commit nuevo que resuelva el conflicto)
+
+. git merge --abort (para cancelar el merge y volver a como estaba antes) 
